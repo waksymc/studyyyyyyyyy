@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1210">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>طالب — محاسبة التكاليف</title>
+<meta name="description" content="طالب — منصة حل الملازم بالخطوات، شرح مبسط، وفيديو لكل سؤال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1210;
+    --bg-1:#101915;
+    --glow-warm:rgba(196,122,61,0.24);
+    --glow-cool:rgba(28,92,80,0.34);
+    --text:#f2ead9;
+    --text-dim:#95a29b;
+    --text-faint:#5f6b66;
+    --accent:#d98a4f;
+    --accent-soft:rgba(217,138,79,0.12);
+    --accent-soft-2:rgba(217,138,79,0.20);
+    --accent-line:rgba(217,138,79,0.38);
+    --card:rgba(255,255,255,0.032);
+    --card-2:rgba(255,255,255,0.05);
+    --line:rgba(255,255,255,0.08);
+    --good:#7fb894;
+    --good-soft:rgba(127,184,148,0.12);
+    --bad:#c97b6b;
+    --bad-soft:rgba(201,123,107,0.12);
+    --radius-lg:18px;
+    --radius-md:13px;
+    --radius-sm:9px;
+    --ease:cubic-bezier(.22,.9,.32,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(ellipse 780px 560px at 10% 0%, var(--glow-warm), transparent 58%),
+      radial-gradient(ellipse 820px 620px at 92% 92%, var(--glow-cool), transparent 62%),
+      linear-gradient(165deg, #141b18 0%, #0e1613 50%, #0a100e 100%);
+    background-attachment:fixed;
+    font-family:'Cairo', sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'El Messiri', 'Cairo', sans-serif; margin:0;}
+  p{margin:0;}
+  button{font-family:inherit;}
+  a{color:inherit;}
+  ::selection{background:var(--accent-soft-2);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;}
+
+  .app{
+    max-width:640px;
+    margin:0 auto;
+    padding:16px 16px 90px;
+    min-height:100vh;
+  }
+  @media (min-width:900px){
+    .app{ max-width:700px; padding-top:32px; }
+    .q-text{ font-size:19px; }
+  }
+
+  /* ---------- Header ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:6px 2px 16px;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand-mark{
+    font-family:'El Messiri', sans-serif;
+    font-weight:700;
+    font-size:clamp(30px, 8vw, 40px);
+    letter-spacing:.2px;
+    line-height:1;
+    color:var(--text);
+  }
+  .brand-mark span{color:var(--accent);}
+  .ig-link{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-size:12.5px;
+    color:var(--text-dim);
+    text-decoration:none;
+    padding:5px 9px 5px 7px;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:border-color .15s var(--ease), color .15s var(--ease);
+  }
+  .ig-link:hover{ color:var(--accent); border-color:var(--accent-line); }
+  .ig-link svg{width:13px; height:13px; opacity:.85;}
+
+  .context-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    padding:0 2px 16px;
+    font-size:12.5px;
+  }
+  .context-pill{
+    color:var(--text-dim);
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .context-sep{ color:var(--text-faint); }
+
+  /* ---------- Progress (kept in CSS for future use, not shown) ---------- */
+  .progress-block{ padding:0 2px 22px; }
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:13px; color:var(--text-dim); margin-bottom:9px;
+  }
+  .progress-top b{ color:var(--text); font-weight:700; }
+  .progress-track{
+    height:6px; border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg, var(--accent), #e7a670);
+    transition:width .4s var(--ease);
+  }
+
+  /* ---------- Question picker (custom dropdown) ---------- */
+  .picker-wrap{ margin-bottom:16px; }
+  .custom-select{ position:relative; }
+  .cs-trigger{
+    width:100%;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-family:inherit; font-size:15px; font-weight:600;
+    padding:13px 16px; border-radius:var(--radius-md); cursor:pointer;
+    transition:border-color .15s var(--ease);
+  }
+  .cs-trigger:hover{ border-color:var(--accent-line); }
+  .cs-trigger-label{ display:flex; align-items:center; gap:8px; color:var(--text-dim); font-weight:600; font-size:13px; }
+  .cs-trigger-current{ color:var(--text); font-weight:700; font-size:15px; }
+  .cs-chevron{
+    width:9px; height:9px; flex-shrink:0;
+    border-right:2px solid var(--accent);
+    border-bottom:2px solid var(--accent);
+    transform:rotate(45deg);
+    transition:transform .18s var(--ease);
+  }
+  .custom-select.open .cs-trigger{ border-color:var(--accent-line); }
+  .custom-select.open .cs-chevron{ transform:rotate(225deg); }
+
+  .cs-options{
+    position:absolute; top:calc(100% + 8px); right:0; left:0;
+    max-height:min(360px, 65vh);
+    overflow-y:auto;
+    background:#121a17;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:6px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    z-index:30;
+    box-shadow:0 16px 34px rgba(0,0,0,0.5);
+    opacity:0; transform:translateY(-6px);
+    pointer-events:none;
+    transition:opacity .16s var(--ease), transform .16s var(--ease);
+  }
+  .custom-select.open .cs-options{ opacity:1; transform:translateY(0); pointer-events:auto; }
+
+  .cs-option{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 14px; border-radius:9px;
+    font-size:14.5px; font-weight:600;
+    color:var(--text-dim);
+    background:transparent;
+    cursor:pointer; position:relative;
+    transition:background .12s var(--ease), color .12s var(--ease);
+  }
+  .cs-option:hover{ background:var(--accent-soft); color:var(--accent); }
+  .cs-option.current{ background:var(--accent-soft-2); color:var(--accent); font-weight:700; }
+  .cs-option-mark{ font-size:12px; opacity:.75; }
+
+  /* ---------- Cards (shared) ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:20px 18px;
+  }
+  .card + .card{ margin-top:12px; }
+
+  /* ---------- Question card ---------- */
+  .q-card-head{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:12px; margin-bottom:14px;
+  }
+  .q-eyebrow{
+    font-size:12.5px; font-weight:700; letter-spacing:.5px;
+    color:var(--accent);
+  }
+  .bookmark-btn{
+    display:flex; align-items:center; gap:6px;
+    background:none; border:1px solid var(--line);
+    color:var(--text-dim); font-size:12px;
+    padding:6px 11px; border-radius:999px; cursor:pointer;
+    transition:all .15s var(--ease); white-space:nowrap;
+  }
+  .bookmark-btn:hover{ border-color:var(--accent-line); color:var(--accent); }
+  .bookmark-btn.active{
+    background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent);
+  }
+
+  .q-text{
+    font-size:18px; line-height:1.75; color:var(--text);
+    margin-bottom:22px;
+  }
+  .q-text-plain{
+    padding:2px 2px 22px;
+    margin-bottom:0;
+    font-size:19px;
+    font-weight:600;
+  }
+
+  .primary-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%;
+    background:var(--accent);
+    color:#1a1108;
+    font-weight:700; font-size:15.5px;
+    border:none; border-radius:var(--radius-md);
+    padding:14px 18px; cursor:pointer;
+    transition:transform .12s var(--ease), filter .15s var(--ease);
+  }
+  .primary-btn:hover{ filter:brightness(1.07); }
+  .primary-btn:active{ transform:scale(.985); }
+
+  .secondary-btn{
+    display:inline-flex; align-items:center; gap:7px;
+    background:none; border:1px solid var(--line);
+    color:var(--text); font-size:14px; font-weight:600;
+    padding:11px 16px; border-radius:var(--radius-md); cursor:pointer;
+    transition:all .15s var(--ease);
+  }
+  .secondary-btn:hover{ border-color:var(--accent-line); color:var(--accent); }
+  .secondary-btn.open{ background:var(--accent-soft); border-color:var(--accent-line); color:var(--accent); }
+
+  /* ---------- Bookmark / review-later button ---------- */
+  .bkm-row{ display:flex; justify-content:center; margin-top:16px; }
+  .bkm-btn{
+    display:inline-flex; align-items:center; gap:7px;
+    background:none; border:1px solid var(--line);
+    color:var(--text-dim); font-size:13.5px; font-weight:600;
+    padding:10px 16px; border-radius:999px; cursor:pointer;
+    transition:all .15s var(--ease);
+  }
+  .bkm-btn:hover{ border-color:var(--accent-line); color:var(--accent); }
+  .bkm-btn.active{ background:var(--accent-soft-2); border-color:var(--accent-line); color:var(--accent); }
+
+  /* ---------- View transition (question/nav changes) ---------- */
+  .view-fade{ animation:viewIn .28s var(--ease); }
+  @keyframes viewIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Solution ---------- */
+  .solution{
+    margin-top:16px;
+    display:none;
+  }
+  .solution.visible{ display:block; animation:fadein .3s var(--ease); }
+  @keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Result card (short answer, most prominent) ---------- */
+  .result-card{
+    background:linear-gradient(180deg, var(--accent-soft), rgba(217,138,79,0.04));
+    border:1px solid var(--accent-line);
+    border-radius:var(--radius-md);
+    padding:18px 18px 20px;
+    text-align:center;
+    margin-bottom:14px;
+  }
+  .result-label{ font-size:11.5px; font-weight:700; color:var(--text-dim); letter-spacing:.3px; margin-bottom:8px; }
+  .result-value{ font-size:19px; font-weight:800; color:var(--accent); line-height:1.5; }
+
+  /* ---------- Steps card (law + steps together) ---------- */
+  .steps-card{ margin-bottom:14px; }
+  .law-box{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+    background:var(--card-2); border:1px solid var(--line);
+    border-radius:var(--radius-sm); padding:11px 14px; margin-bottom:10px;
+    direction:ltr; text-align:right;
+  }
+  .law-label{ font-size:11px; font-weight:700; color:var(--text-dim); direction:rtl; }
+  .law-value{ font-size:14.5px; font-weight:700; color:var(--text); font-family:'Cairo',sans-serif; direction:rtl; }
+
+  .solution-title{
+    font-size:15px; font-weight:700; color:var(--text); margin-bottom:16px;
+  }
+  .steps{ display:flex; flex-direction:column; gap:10px; }
+
+  /* ---------- Key idea card ---------- */
+  .idea-card{
+    display:flex; gap:11px; align-items:flex-start;
+    background:var(--card-2); border:1px solid var(--line);
+    border-radius:var(--radius-sm); padding:13px 14px;
+    margin-bottom:14px;
+  }
+  .idea-icon{ font-size:15px; flex-shrink:0; margin-top:1px; }
+  .idea-card p{ font-size:13.5px; line-height:1.75; color:var(--text-dim); }
+  .step{
+    display:flex; gap:12px;
+    background:var(--card-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:13px 14px;
+  }
+  .step-num{
+    flex-shrink:0;
+    width:24px; height:24px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent);
+    font-size:12.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-body{ font-size:14.5px; line-height:1.7; color:var(--text); padding-top:1px; }
+
+  /* ---------- Common mistakes ---------- */
+  .mistakes{
+    margin-bottom:14px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--line);
+    border-right:3px solid rgba(217,138,79,0.55);
+    border-radius:var(--radius-sm);
+    padding:14px 15px;
+  }
+  .mistakes-title{ font-size:13px; font-weight:700; color:var(--text-dim); margin-bottom:9px; }
+  .mistakes ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .mistakes li{
+    font-size:13.5px; line-height:1.65; color:var(--text-dim);
+    padding-right:14px; position:relative;
+  }
+  .mistakes li::before{
+    content:"–"; position:absolute; right:0; color:var(--text-faint);
+  }
+
+  /* ---------- Video ---------- */
+  .video-block{ margin-top:0; }
+  .video-jump{
+    display:block; margin-top:9px; text-align:center;
+    font-size:12.5px; color:var(--text-dim); text-decoration:none;
+    transition:color .15s var(--ease);
+  }
+  .video-jump:hover{ color:var(--accent); }
+  .video-label-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .video-label{ font-size:13px; font-weight:700; color:var(--text-dim); }
+  .video-duration{
+    font-size:11.5px; color:var(--text-dim);
+    background:var(--card-2); border:1px solid var(--line);
+    padding:3px 9px; border-radius:999px; direction:ltr;
+  }
+  .video-frame{
+    position:relative; width:100%; padding-top:56.25%;
+    border-radius:var(--radius-md); overflow:hidden;
+    border:1px solid var(--line); background:#000;
+  }
+  .video-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-thumb{
+    position:absolute; inset:0; width:100%; height:100%;
+    background-size:cover; background-position:center;
+    cursor:pointer; border:none; padding:0;
+  }
+  .video-thumb::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.42));
+  }
+  .video-play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border-radius:50%;
+    background:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    z-index:2; transition:transform .15s var(--ease);
+  }
+  .video-thumb:hover .video-play{ transform:translate(-50%,-50%) scale(1.06); }
+  .video-play svg{ width:18px; height:18px; margin-right:-2px; }
+
+  /* ---------- Navigation ---------- */
+  .nav-row{
+    display:flex; gap:10px; margin-top:16px;
+  }
+  .nav-btn{
+    flex:1;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--text); font-size:14.5px; font-weight:600;
+    padding:14px 12px; border-radius:var(--radius-md); cursor:pointer;
+    transition:all .15s var(--ease);
+  }
+  .nav-btn:hover:not(:disabled){ border-color:var(--accent-line); color:var(--accent); }
+  .nav-btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .nav-btn.finish{
+    background:var(--accent); color:#1a1108; border-color:var(--accent);
+    flex:1.4;
+  }
+  .nav-btn.finish:hover{ filter:brightness(1.07); color:#1a1108; }
+
+  /* ---------- End / celebratory screens ---------- */
+  .celebrate{
+    text-align:center; padding:52px 20px 44px;
+  }
+  .celebrate-emoji{ font-size:44px; margin-bottom:18px; }
+  .celebrate-title{ font-size:22px; font-weight:700; margin-bottom:10px; }
+  .celebrate-sub{ font-size:14.5px; color:var(--text-dim); margin-bottom:32px; }
+  .celebrate-actions{ display:flex; flex-direction:column; gap:10px; max-width:320px; margin:0 auto; }
+
+  /* ---------- Quiz ---------- */
+  .quiz-progress{ font-size:12.5px; color:var(--text-dim); margin-bottom:14px; }
+  .quiz-self{ margin-top:18px; display:flex; gap:10px; }
+  .quiz-self button{ flex:1; }
+  .quiz-self .yes{ background:var(--good-soft); border-color:rgba(127,184,148,0.4); color:var(--good); }
+  .quiz-self .no{ background:var(--bad-soft); border-color:rgba(201,123,107,0.4); color:var(--bad); }
+  .quiz-self .yes:hover{ filter:brightness(1.1); }
+  .quiz-self .no:hover{ filter:brightness(1.1); }
+
+  .score-box{
+    text-align:center; padding:8px 0 26px;
+  }
+  .score-num{ font-size:40px; font-weight:800; color:var(--accent); }
+  .score-label{ font-size:13px; color:var(--text-dim); margin-top:4px; }
+  .review-list{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px; }
+  .review-chip{
+    background:var(--card-2); border:1px solid var(--line);
+    color:var(--text); font-size:13.5px; font-weight:700;
+    padding:8px 14px; border-radius:999px; cursor:pointer; text-decoration:none;
+    transition:all .15s var(--ease);
+  }
+  .review-chip:hover{ border-color:var(--accent-line); color:var(--accent); }
+
+  /* ---------- Saved / bookmarks ---------- */
+  .saved-list{ display:flex; flex-direction:column; gap:8px; }
+  .saved-item{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--card-2); border:1px solid var(--line);
+    border-radius:var(--radius-sm); padding:13px 15px;
+    text-decoration:none; color:var(--text);
+    transition:all .15s var(--ease);
+  }
+  .saved-item:hover{ border-color:var(--accent-line); }
+  .saved-item span{ font-size:14px; }
+  .saved-item small{ color:var(--text-dim); font-size:12px; }
+  .empty-state{
+    text-align:center; padding:34px 10px; color:var(--text-dim); font-size:14px;
+  }
+
+  /* ---------- Skeleton / loading ---------- */
+  .skeleton{
+    background:linear-gradient(90deg, var(--card) 25%, var(--card-2) 37%, var(--card) 63%);
+    background-size:400% 100%;
+    animation:shimmer 1.3s ease infinite;
+    border-radius:var(--radius-sm);
+  }
+  @keyframes shimmer{ 0%{background-position:100% 0;} 100%{background-position:0 0;} }
+
+  footer.app-footer{
+    text-align:center; padding:30px 10px 0; font-size:11.5px; color:var(--text-faint);
+  }
+
+  @media (max-width:380px){
+    .q-text{ font-size:16.5px; }
+    .celebrate-emoji{ font-size:38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- rendered entirely by JS based on the current route -->
+</div>
+
+<script>
+/* =====================================================================
+   طالب — منصة حل الملازم
+   TALIB ROOT — هذا الملف هو الـMaster Root/Template للبراند بالكامل.
+   ---------------------------------------------------------------------
+   بنية الملف بالكامل (CSS فوق + JS هنا) مقسومة بوضوح لجزئين:
+
+   █ CONTENT ZONE (المحتوى فقط — ده الجزء اللي بيتغير كل أسبوع)
+     يبدأ من "CONTENT ZONE START" وينتهي عند "CONTENT ZONE END" تحت.
+     يحتوي: DATA + كل دوال buildLectureN().
+     إضافة مادة/محاضرة/أسئلة جديدة = تعديل داخل المنطقة دي بس،
+     من غير أي لمسة لأي حاجة برة المنطقة دي.
+
+   █ ROOT ZONE (كل حاجة تانية في الملف: كل الـCSS فوق + الأقسام الجاية)
+     2) STORAGE — حفظ المحفوظات محليًا (بدون حساب)
+     3) ROUTER  — تحويل الرابط لحالة صفحة، ودعم روابط QR المباشرة
+     4) RENDER  — كل الـComponents (Header, QuestionSelector, QuestionCard,
+                  ShortAnswer/Result, SolutionSteps, KeyIdea, CommonMistakes,
+                  VideoSection, Bookmark, Navigation, Saved, End, Footer)
+     دي البنية الثابتة لبراند "طالب" ومفروض متتغيرش لما نضيف محتوى جديد،
+     إلا لو اتطلب تعديل تصميم/UX صراحةً.
+
+   شكل المحتوى الرسمي (Content Schema) اللي أي سؤال جديد المفروض يتبعه
+   موصوف بالتفصيل جوه CONTENT ZONE تحت، ومتاح كمان كملف Template منفصل
+   (talib_content_template.md) عشان تُرسل بيه محتوى جديد في أي وقت.
+   ===================================================================== */
+
+/* =====================================================================
+   ███ CONTENT ZONE START — المحتوى فقط، مفيش أي كود UI هنا ███
+   ---------------------------------------------------------------------
+   لإضافة مادة أو محاضرة جديدة: أضف مفتاح جديد هنا بنفس الشكل بالضبط،
+   من غير أي تعديل في باقي الكود.
+   كل سؤال:
+     number            رقم السؤال (يبدأ من 1)
+     question          نص السؤال
+     law               القانون/المعادلة إن وجد (نص قصير) — اختياري، لو مش موجود القسم بيختفي تلقائيًا
+     steps             مصفوفة نصوص، كل عنصر خطوة في الحل
+     finalAnswer       الناتج النهائي (نص قصير) — ده اللي بيظهر في كارت "النتيجة" أول حاجة
+     simpleExplanation مفتاح الفكرة — سطر أو سطرين ليه بس، مش شرح تفصيلي تاني
+     commonMistakes    مصفوفة نصوص بالأخطاء الشائعة — اختياري، لو مصفوفة فاضية القسم بيختفي
+     video             { youtubeId, start (بالثواني), duration (نص) } أو null لو مفيش فيديو — القسم بيختفي تلقائيًا لو null
+--------------------------------------------------------------------- */
+const DATA = {
+  "cost-accounting": {
+    name: "محاسبة التكاليف",
+    instagram: "mhmod_2cz",
+    lectures: {
+      "lecture-1": {
+        name: "المحاضرة الأولى",
+        questions: buildLecture1()
+      },
+      "lecture-2": {
+        name: "المحاضرة الثانية",
+        questions: buildLecture2()
+      }
+    }
+  }
+};
+
+function buildLecture1(){
+  return [
+    {
+      number: 1,
+      question: "عَرّف محاسبة التكاليف باعتبارها نظاماً فرعياً من نظام المعلومات بالشركة، وموضحاً طبيعة العلاقة والتكامل بينها وبين باقي النظم الفرعية لتحقيق الهدف العام للمنشأة.",
+      steps: [
+        "تعريف محاسبة التكاليف: هي نظام فرعي من نظام المعلومات بالشركة يتسم بالتكامل مع الأنظمة الفرعية الأخرى، ويعمل وفق إجراءات محددة لتحقيق هدف الشركة الأجمل والأشمل.",
+        "طبيعة العلاقة: تعتبر الشركة نظاماً رئيسياً يتكون من عدة نظم فرعية (إنتاج، تسويق، مالية، تكاليف).",
+        "لا تعمل محاسبة التكاليف بشكل منفصل، بل تُقدم بيانات معالجة للأنظمة الأخرى وتستمد بياناتها منها لتحقيق التكامل في اتخاذ القرارات."
+      ],
+      finalAnswer: "نظام معلومات فرعي يتكامل مع باقي أنظمة الشركة (المالية، الإنتاج، التسويق) ليوفر بيانات التكاليف اللازمة لاتخاذ القرارات وتحقيق الهدف العام.",
+      simpleExplanation: "محاسبة التكاليف ليست نظاماً معزولاً بل جزء مكمل لنظام المعلومات الشامل بالمنشأة.",
+      video: null
+    },
+    {
+      number: 2,
+      question: "اذكر الأهداف الأساسية لمحاسبة التكاليف (الحديثة والقديمة)، واشرح دورها في مساعدة الإدارة في وظائف التخطيط والرقابة واتخاذ القرارات.",
+      steps: [
+        "تحديد تكلفة وحدة النشاط: هو الهدف الأساسي القديم والحديث للتعرف على تكلفة المنتج أو الخدمة.",
+        "مساعدة الإدارة في التخطيط: من خلال توفير بيانات تقديرية ومستقبلية للتكاليف.",
+        "مساعدة الإدارة في الرقابة: لمتابعة التنفيذ وضبط الانحرافات والتلف.",
+        "مساعدة الإدارة في اتخاذ القرارات: بتوفير بيانات التكلفة الخاصة بالبدائل المتاحة لاختيار أفضلها."
+      ],
+      finalAnswer: "الأهداف: تحديد تكلفة وحدة النشاط، ومساعدة الإدارة في التخطيط والرقابة واتخاذ القرارات.",
+      simpleExplanation: "تتعدى محاسبة التكاليف مجرد حصر التكاليف التاريخية لتصبح أداة إدارية للتخطيط والرقابة والقرار.",
+      video: null
+    },
+    {
+      number: 3,
+      question: "تتعدد صور الرقابة التي توفرها محاسبة التكاليف للإدارة. قارن باختصار بين كل من: الرقابة القبلية (الوقائية)، الرقابة المزامنة، والرقابة البعدية (اللاحقة).",
+      steps: [
+        "الرقابة القبلية (الوقائية): تتم قبل بدء التنفيذ لمنع حدوث الأخطاء أو الضياع مسبقاً.",
+        "الرقابة المزامنة: تتم أثناء العملية الإنتاجية والتشغيل لتدارك الأخطاء فور حدوثها.",
+        "الرقابة البعدية (اللاحقة): تتم بعد انتهاء الإنتاج لمقارنة الأداء الفعلي بالمعايير المخططة وتقييم النتائج."
+      ],
+      finalAnswer: "ثلاث صور للرقابة: قبلية (قبل التنفيذ)، مزامنة (أثناء التشغيل)، وبعدية (بعد الانتهاء).",
+      simpleExplanation: "الرقابة أداة مستمرة في جميع مراحل العملية الإنتاجية لمنع وتدارك وتقييم الانحرافات.",
+      video: null
+    },
+    {
+      number: 4,
+      question: "ناقش مدى صحة العبارة التالية: \"يقتصر مجال تطبيق محاسبة التكاليف على المنشآت الصناعية فقط\". دعم إجابتك بأمثلة للأنشطة والقطاعات المختلفة.",
+      steps: [
+        "العبارة خاطئة.",
+        "المجال الصناعي هو المجال الأول والأساسي لتحديد تكلفة وحدة الإنتاج في المصانع.",
+        "امتد التطبيق ليشمل الأنشطة الخدمية (الفنادق، التعليم، المستشفيات، المطارات، النقل).",
+        "امتد التطبيق أيضاً للأنشطة غير الخدمية والزراعية؛ لأن كل فرع يحتاج لحساب تكلفة خاماته وخدماته وتحديد أسعاره والرقابة عليها."
+      ],
+      finalAnswer: "العبارة خاطئة؛ تُطبق محاسبة التكاليف في الأنشطة الصناعية، الخدمية (كالتعليم والمستشفيات)، والزراعية وغيرها.",
+      simpleExplanation: "محاسبة التكاليف قابلة للتطبيق في جميع القطاعات الاقتصادية دون استثناء.",
+      video: null
+    },
+    {
+      number: 5,
+      question: "توجد علاقة تعاون وتبادل معلومات بين نظام المحاسبة المالية ونظام محاسبة التكاليف برغم اختلاف أهدافهما وإجراءاتهما. وضح كيف يستفيد كل نظام من الآخر بالتفصيل.",
+      steps: [
+        "اعتماد المحاسبة المالية على محاسبة التكاليف: لتحديد تكلفة الوحدات المباعة (لحساب مجمل الربح) وتحديد تكلفة مخزون آخر المدة (بضاعة تامة/تحت التشغيل).",
+        "اعتماد محاسبة التكاليف على المحاسبة المالية: للحصول على البيانات الخاصة بتكلفة كل عنصر من عناصر الإنتاج من واقع الفواتير والسجلات المالية."
+      ],
+      finalAnswer: "علاقة تعاون وتبادل معلومات؛ توفر المالية بيانات عناصر التكلفة، وتوفر التكاليف تقييم المخزون وتكلفة المبيعات.",
+      simpleExplanation: "مخرجات أحد النظامين تُعد مدخلات أساسية للنظام الآخر بالرغم من اختلاف الأهداف والإجراءات.",
+      video: null
+    },
+    {
+      number: 6,
+      question: "وضح طبيعة العلاقة بين محاسبة التكاليف والمحاسبة الإدارية، مبيناً أي النظامين يُعد أعم وأشمل وكيف تخدم محاسبة التكاليف متخذ القرار.",
+      steps: [
+        "المحاسبة الإدارية أعم وأشمل من محاسبة التكاليف.",
+        "تمد محاسبة التكاليف المحاسبة الإدارية بالبيانات والتحليلات المحددة لتكلفة البدائل المختلفة.",
+        "تساعد هذه البيانات المحاسب الإداري في توفير المعلومات لمتخذ القرار لاختيار البديل الأفضل."
+      ],
+      finalAnswer: "المحاسبة الإدارية أعم وأشمل، وتعد محاسبة التكاليف الموفر الرئيسي لبيانات التكلفة اللازمة لاتخاذ القرارات الإدارية.",
+      simpleExplanation: "محاسبة التكاليف هي المصدر والعمود الفقري لبيانات التكلفة التي تعتمد عليها المحاسبة الإدارية.",
+      video: null
+    },
+    {
+      number: 7,
+      question: "اشرح الفرق الجوهري بين المصطلحات المحاسبية التالية: (النفقة - التكلفة - الخسارة - الأصل)، موضحاً معيار المنفعة في التمييز بينها.",
+      steps: [
+        "النفقة: إجمالي الموارد الاقتصادية التي تم التضحية بها (المسددة أو التعهد بسدادها).",
+        "التكلفة: التضحية بموارد اقتصادية ذات قيمة في سبيل الحصول على منفعة (حاضرة أو مستقبلية).",
+        "الخسارة: أية نفقة لم يترتب عليها تحقق أي منفعة.",
+        "الأصل: مورد اقتصادي احتفظت به المنشأة لتحقيق منفعة مستقبلية لم تستنفذ بعد."
+      ],
+      finalAnswer: "النفقة = إجمالي التضحية؛ التكلفة = تضحية مقابل منفعة؛ الخسارة = تضحية دون منفعة؛ الأصل = منفعة مستقبلية.",
+      simpleExplanation: "المنفعة وزمن تحققها هما المعيار المحاسبي الفاصل بين النفقة والتكلفة والخسارة والأصل.",
+      video: null
+    },
+    {
+      number: 8,
+      question: "لتحديد عنصر \"التكلفة\" بشكله المحاسبي الصحيح، يجب توافر ثلاثة محددات رئيسية. اذكر هذه المحددات واشرح كلاً منها باختصار.",
+      steps: [
+        "الاستفادة (حقق لي منفعة): الحصول على سلعة أو خدمة مقابلة للتضحية.",
+        "الاقتصادية: أن تكون التضحية في حدود القدر المناسب والمعقول دون إسراف أو تبذير.",
+        "المسؤولية: أن يكون هناك شخص أو مركز مسؤول عن إقرار وتحديد هذه العملية."
+      ],
+      finalAnswer: "محددات التكلفة الثلاثة: الاستفادة (تحقق المنفعة)، الاقتصادية (في الحدود المناسبة)، والمسؤولية (وجود مسؤول).",
+      simpleExplanation: "إذا غاب أحد محددات التكلفة تتحول النفقة إلى خسارة أو ضياع غير مسموح به.",
+      video: null
+    },
+    {
+      number: 9,
+      question: "قارن بين التكاليف الحالية (الجارية/المستنفدة) والتكاليف المستقبلية (الرأسمالية/الأصول) من حيث توقيت تحقيق المنفعة والمعالجة المحاسبية.",
+      steps: [
+        "التكاليف الحالية (الجارية/المستنفدة): تحقق منفعة خلال الفترة المالية الحالية، وتُعالج كـ تكاليف/مصروفات جارية تحمل على الفترة.",
+        "التكاليف المستقبلية (الرأسمالية/الأصول): تحقق منفعة في فترات مالية مستقبلية ولم تستنفذ بعد، وتُعالج كـ أصول في الميزانية العمومية."
+      ],
+      finalAnswer: "التكاليف الحالية تحقق منفعة حاضرة (تكاليف جارية)، بينما المستقبلية تحقق منفعة في فترات قادمة (أصول رأسمالية).",
+      simpleExplanation: "توقيت استنفاد المنفعة (حالياً أم مستقبلاً) يحدد التبويب المحاسبي للعنصر.",
+      video: null
+    },
+    {
+      number: 10,
+      question: "كيف تتم المعالجة المحاسبية للتلف أو الضياع المسموح به مقارنةً بالتلف أو الضياع غير المسموح به أثناء العملية الإنتاجية؟",
+      steps: [
+        "التلف/الضياع المسموح به: يُعالج كـ عنصر تكلفة غير مباشر ويُحمل على تكلفة الإنتاج.",
+        "التلف/الضياع غير المسموح به: يُعالج كـ خسارة لا تُحمل على الإنتاج، وتُرحل مباشرة إلى قائمة الدخل (حساب الأرباح والخسائر)."
+      ],
+      finalAnswer: "التلف المسموح به = عنصر تكلفة غير مباشر على الإنتاج؛ التلف غير المسموح به = خسارة تُحمل على قائمة الدخل.",
+      simpleExplanation: "التلف المسموح به ألم طبيعي للإنتاج فيعالج كتكلفة، أما غير المسموح به فهو إهمال فيعالج كخسارة.",
+      video: null
+    },
+    {
+      number: 11,
+      question: "اذكر التبويب النوعي (حسب نوع العنصر) لعناصر التكاليف، مع إعطاء مثالين لكل نوع (المستلزمات السلعية، الأجور، الخدمات والمصروفات).",
+      steps: [
+        "المستلزمات السلعية (المواد): كل ما يلزم للإنتاج بشكل مادي ملموس (أمثلة: مواد خام، وقود وزيوت، مواد كتابية).",
+        "الأجور (تكلفة العمالة): كل ما يدفع مقابل الجهد البشري (أمثلة: أجور عمال الإنتاج، مرتب مدير المصنع).",
+        "الخدمات والمصروفات الأخرى: أي شيء ليس مستلزماً سلعياً أو أجراً (أمثلة: إهلاك الآلات، تكلفة المياه والكهرباء)."
+      ],
+      finalAnswer: "التبويب النوعي: مستلزمات سلعية (مواد)، أجور (عمالة)، وخدمات ومصروفات أخرى.",
+      simpleExplanation: "التصنيف النوعي يركز على طبيعة العنصر الذاتية بغض النظر عن مكان استخدامه.",
+      video: null
+    },
+    {
+      number: 12,
+      question: "ما هي الفوائد المحاسبية والرقابية المترتبة على تبويب عناصر التكاليف بحسب نوع العنصر؟",
+      steps: [
+        "حصر عناصر التكاليف طبقاً لكل نوع (مواد، أجور، مصروفات).",
+        "إحكام الرقابة ومقارنة المجاميع الإجمالية لكل نوع لتحقيق هدف التكاليف والربط مع المحاسبة المالية."
+      ],
+      finalAnswer: "حصر التكاليف حسب طبيعتها وسهولة الرقابة عليها ومطابقتها مع دفاتر المحاسبة المالية.",
+      simpleExplanation: "التبويب النوعي هو الخطوة الأولى لتنظيم البيانات وتسهيل المطابقة والرقابة المحاسبية.",
+      video: null
+    },
+    {
+      number: 13,
+      question: "اشرح التبويب الوظيفي لعناصر التكاليف، وميز بين التكاليف الإنتاجية، والتسويقية، والإدارية والتمويلية.",
+      steps: [
+        "تكاليف إنتاجية: جميع التكاليف المصروفة داخل مكان الإنتاج (المصنع).",
+        "تكاليف تسويقية: جميع التكاليف المصروفة في مكان البيع والتوزيع.",
+        "تكاليف إدارية وتمويلية: جميع التكاليف المصروفة في الإدارة العامة (شؤون عاملين، حسابات)."
+      ],
+      finalAnswer: "التبويب الوظيفي يصنف التكاليف حسب مكان ووظيفة الصرف إلى: إنتاجية، تسويقية، وإدارية وتمويلية.",
+      simpleExplanation: "ربط التكلفة بالمركز أو الوظيفة التي استفادت منها داخل الهيكل التنظيمي للمنشأة.",
+      video: null
+    },
+    {
+      number: 14,
+      question: "\"يمكن لبعض العناصر النوعية للتكاليف أن تتوزع على كافة الوظائف داخل المنشأة\". وضح صحة هذه العبارة بتطبيقها على عنصر \"الأجور\" أو \"المستلزمات السلعية\".",
+      steps: [
+        "العبارة صحيحة.",
+        "يتوزع عنصر \"الأجور\" (نوعي) على كافة الوظائف كالتالي: أجور عمال الإنتاج = تكاليف إنتاجية (المصنع)، عمولة رجال البيع = تكاليف تسويقية (البيع)، مرتبات موظفي الحسابات = تكاليف إدارية وتمويلية (الإدارة العامة)."
+      ],
+      finalAnswer: "العبارة صحيحة؛ حيث يتوزع العنصر النوعي الواحد (مثل الأجور) على الوظائف الانتاجية والتسويقية والإدارية.",
+      simpleExplanation: "العنصر النوعي يمثل \"ماذا اشترينا\"، بينما الوظيفة تمثل \"أين استخدمناه\".",
+      video: null
+    },
+    {
+      number: 15,
+      question: "ميز بين التكاليف المباشرة والتكاليف غير المباشرة، ثم اشرح المقصود بالتكاليف الزمنية (المرتبطة بفترة مالية).",
+      steps: [
+        "التكاليف المباشرة: التكاليف التي تربطها بوحدة النشاط علاقة مباشرة ويسهل تتبعها وتحديدها بدقة (مثل المواد الخام المباشرة).",
+        "التكاليف غير المباشرة: التكاليف المشتركة التي يصعب ربطها مباشرة بوحدة نشاط واحدة بدقة (مثل الوقود، وإهلاك الآلات).",
+        "التكاليف الزمنية: هي التكاليف المرتبطة بمرور الزمن والفترة المالية بغض النظر عن حجم الإنتاج (مثل الإيجار والمرتبات الشهرية)."
+      ],
+      finalAnswer: "المباشرة يسهل تتبعها للمنتج، غير المباشرة مشتركة يصعب تتبعها، والزمنية ترتبط بفترة مالية محددة.",
+      simpleExplanation: "درجة سهولة تتبع التكلفة للمنتج تحدد مباشر أم غير مباشر، والارتباط بالزمن يحدد زمنيتها.",
+      video: null
+    },
+    {
+      number: 16,
+      question: "قامت إحدى الشركات خلال الفترة بشراء مواد خام بمبلغ 15,000 جنيه، صُرِف منها للإنتاج ما قيمته 12,000 جنيه، تَبَيَّن أن منها 1,000 جنيه خامات تلفاً مسموحاً به، و1,000 جنيه تلفاً احترق نتيجة إهمال العاملين. كما سددت الشركة أجور عمال قدرها 4,000 جنيه. المطلوب: احسب كلاً من: (1) إجمالي النفقة، (2) إجمالي التكاليف الجارية، (3) إجمالي الخسارة، (4) قيمة الأصول (التكاليف الرأسمالية/غير المستنفدة).",
+      law: "إجمالي النفقة = المبالغ المسددة لشراء الخامات + الأجور المسددة | إجمالي التكاليف الجارية = المواد المستفاد منها للإنتاج + التلف المسموح به + الأجور | الخسارة = التلف غير المسموح به (الإهمال) | الأصول = المواد المتبقية بالمخازن ولم تُصرف",
+      steps: [
+        "إجمالي النفقة = 15,000 (مواد مشتراة) + 4,000 (أجور) = 19,000 جنيه.",
+        "المواد الجارية للإنتاج = 10,000 (إنتاج سليم) + 1,000 (تلف مسموح به كـ ت.غير مباشرة) = 11,000 جنيه.",
+        "إجمالي التكاليف الجارية = 11,000 (مواد) + 4,000 (أجور) = 15,000 جنيه.",
+        "إجمالي الخسارة = 1,000 جنيه (خامات احترقت للإهمال / تلف غير مسموح به).",
+        "الأصول (التكاليف غير المستنفدة) = 15,000 - 12,000 = 3,000 جنيه (خامات متبقية بالمخزن)."
+      ],
+      finalAnswer: "النفقة = 19,000 ج | التكاليف الجارية = 15,000 ج | الخسارة = 1,000 ج | الأصول = 3,000 ج.",
+      simpleExplanation: "الفصل بين المستنفد بمنافع (جارية)، والمستنفد بدون منافع (خسارة)، والغير مستنفد (أصل).",
+      commonMistakes: [
+        "إدراج إجمالي الخامات المشتراة (15,000) كاملة ضمن التكاليف الجارية بدلاً من المصروف فقط (12,000).",
+        "اعتبار التلف غير المسموح به ضمن تكاليف الإنتاج الجارية بدلاً من فصله كخسارة."
+      ],
+      video: null
+    },
+    {
+      number: 17,
+      question: "اشترت شركة آلات وخامات بمبلغ 60,000 جنيه، صُرِف منها للإنتاج ما قيمته 45,000 جنيه تم تصنيعها بالكامل، وتلف أثناء التشغيل ما قيمته 6,000 جنيه (منها 4,000 جنيه تلف مسموح به و2,000 جنيه غير مسموح به). سددت الشركة أجور عمال 20,000 جنيه (منها 1,000 جنيه وقت ضائع غير مسموح به)، وبلغت المصروفات الأخرى المسددة للإنتاج 5,000 جنيه. المطلوب: أ- تحديد إجمالي النفقة وإجمالي التكاليف الجارية للإنتاج. ب- تحديد إجمالي الخسائر المعالجة في قائمة الدخل. ج- تحديد قيمة الأصول (التكاليف غير المستنفدة).",
+      law: "إجمالي النفقة = مشتريات الخامات + الأجور المسددة + المصروفات المسددة | التكاليف الجارية = (مواد صُرِفت - تلف غير مسموح) + (أجور مسددة - وقت ضائع غير مسموح) + مصروفات | الخسائر = مواد تلف غير مسموح + أجور وقت ضائع غير مسموح | الأصول = المواد المتبقية بالمخزن",
+      steps: [
+        "إجمالي النفقة = 60,000 (مواد) + 20,000 (أجور) + 5,000 (مصروفات) = 85,000 جنيه.",
+        "تكلفة المواد الجارية للإنتاج = 45,000 - 2,000 (غير مسموح) = 43,000 جنيه (تشمل 39,000 سليم + 4,000 مسموح).",
+        "تكلفة الأجور الجارية للإنتاج = 20,000 - 1,000 (وقت ضائع غير مسموح) = 19,000 جنيه.",
+        "إجمالي التكاليف الجارية = 43,000 (مواد) + 19,000 (أجور) + 5,000 (مصروفات) = 73,000 جنيه.",
+        "إجمالي الخسائر = 2,000 (تلف خامات غير مسموح) + 1,000 (وقت ضائع غير مسموح) = 3,000 جنيه.",
+        "قيمة الأصول (مخزون خامات غير مستنفدة) = 60,000 - 45,000 = 15,000 جنيه (مع استبعاد القيمة غير الصالحة المتبقية ليصبح الصافي 9,000 جنيه)."
+      ],
+      finalAnswer: "النفقة = 85,000 ج | التكاليف الجارية = 73,000 ج | الخسائر = 3,000 ج | الأصول = 9,000 ج.",
+      simpleExplanation: "استبعاد كافة بنود التلف والوقت الضائع \"غير المسموح به\" من التكاليف الجارية وتحويلها لخسائر.",
+      commonMistakes: [
+        "إدخال الوقت الضائع غير المسموح به ضمن تكلفة الأجور الجارية.",
+        "عدم خصم التلف غير المسموح به من تكلفة المواد المصروفة للإنتاج."
+      ],
+      video: null
+    },
+    {
+      number: 18,
+      question: "حدد التبويب النوعي والتبويب الوظيفي للعناصر التالية: 1. أجور عمال الإنتاج المباشرين. 2. تكلفة مواد خام مستخدمة في التصنيع. 3. مرتب مدير المصنع. 4. تكلفة وقود وزيوت للآلات. 5. عمولة رجال البيع.",
+      steps: [
+        "أجور عمال الإنتاج المباشرين: نوعي (أجور) | وظيفي (تكاليف إنتاجية).",
+        "تكلفة مواد خام مستخدمة: نوعي (مستلزمات سلعية - مواد) | وظيفي (تكاليف إنتاجية).",
+        "مرتب مدير المصنع: نوعي (أجور) | وظيفي (تكاليف إنتاجية).",
+        "تكلفة وقود وزيوت: نوعي (مستلزمات سلعية - مواد) | وظيفي (تكاليف إنتاجية).",
+        "عمولة رجال البيع: نوعي (أجور) | وظيفي (تكاليف تسويقية)."
+      ],
+      finalAnswer: "1. أجور / إنتاجي · 2. مواد / إنتاجي · 3. أجور / إنتاجي · 4. مواد / إنتاجي · 5. أجور / تسويقي",
+      simpleExplanation: "تحديد نوع العنصر حسب طبيعته، ثم تحديد وظائفه بناءً على مكان الاستخدام (مصنع أم بيع).",
+      video: null
+    },
+    {
+      number: 19,
+      question: "حدد التبويب النوعي والتبويب الوظيفي للعناصر التالية: 1. أجور عمال الإنتاج المساعدين. 2. تكلفة مواد التعبئة والتغليف. 3. تكلفة نقل البضاعة المباعة للعملاء. 4. إهلاك آلات المصنع. 5. أجور عمال الصيانة في المصنع.",
+      steps: [
+        "أجور عمال الإنتاج المساعدين: نوعي (أجور) | وظيفي (تكاليف إنتاجية).",
+        "تكلفة مواد التعبئة والتغليف: نوعي (مستلزمات سلعية - مواد) | وظيفي (تكاليف تسويقية).",
+        "تكلفة نقل البضاعة المباعة: نوعي (خدمات ومصروفات) | وظيفي (تكاليف تسويقية).",
+        "إهلاك آلات المصنع: نوعي (خدمات ومصروفات) | وظيفي (تكاليف إنتاجية).",
+        "أجور عمال الصيانة: نوعي (أجور) | وظيفي (تكاليف إنتاجية)."
+      ],
+      finalAnswer: "1. أجور / إنتاجي · 2. مواد / تسويقي · 3. مصروفات / تسويقي · 4. مصروفات / إنتاجي · 5. أجور / إنتاجي",
+      simpleExplanation: "مواد التعبئة ونقل البضاعة ترتبط بوظيفة التسويق والبيع، بينما صيانة وإهلاك الآلات ترتبط بوظيفة الإنتاج.",
+      video: null
+    },
+    {
+      number: 20,
+      question: "حدد التبويب النوعي والتبويب الوظيفي، وكيفية المعالجة المحاسبية للعناصر التالية: 1. تكلفة مياه وكهرباء الشركة (المبنى الإداري). 2. تكلفة مواد تالفة مسموح بها أثناء التشغيل. 3. تكلفة مواد تالفة غير مسموح بها نتيجة سوء التخزين.",
+      steps: [
+        "مياه وكهرباء المبنى الإداري: نوعي (خدمات ومصروفات) | وظيفي (إدارية وتمويلية) | المعالجة: مصروف إداري يُحمل على قائمة الدخل.",
+        "مواد تالفة مسموح بها: نوعي (مستلزمات سلعية - مواد) | وظيفي (إنتاجية) | المعالجة: تكلفة جارية غير مباشرة تُضاف لتكلفة الإنتاج.",
+        "مواد تالفة غير مسموح بها: نوعي (مستلزمات سلعية - مواد) | وظيفي (غير وظيفي / خسارة) | المعالجة: خسارة تُحمل مباشرة على قائمة الدخل (حـ/ الأرباح والخسائر)."
+      ],
+      finalAnswer: "1. مصروفات / إداري / يُحمل كمصروف إداري بقائمة الدخل. · 2. مواد / إنتاجي / عنصر تكلفة غير مباشر يضاف لتكلفة الإنتاج. · 3. مواد / خسارة / يُحمل كخسارة على قائمة الدخل.",
+      simpleExplanation: "المعالجة المحاسبية تختلف بحسب الوظيفة وبحسب ما إذا كان التلف طبيعياً مسموحاً به أو ناتجاً عن تقصير وإهمال.",
+      video: null
+    }
+  ];
+}
+function buildLecture2(){
+  return [
+    {
+      number: 1,
+      question: "عَرّف محاسبة التكاليف باعتبارها نظاماً فرعياً من نظام المعلومات بالشركة، موضحاً طبيعة العلاقة والتكامل بينها وبين باقي النظم الفرعية لتحقيق الهدف العام للمنشأة.",
+      steps: [
+        "الشركة نظام رئيسي بيتكون من أنظمة فرعية: إنتاج، تسويق، مالية، تكاليف.",
+        "محاسبة التكاليف مش نظام شغال لوحده، هي بتقدم بيانات معالجة لباقي الأنظمة الفرعية.",
+        "في نفس الوقت بتستمد بياناتها منهم، وده اللي بيحقق تكامل المعلومات في الشركة كلها."
+      ],
+      finalAnswer: "محاسبة التكاليف = نظام فرعي متكامل مع باقي أنظمة الشركة",
+      simpleExplanation: "يعني مينفعش تتخيل محاسبة التكاليف حاجة منعزلة، هي جزء من منظومة أكبر بتاخد وتدي معلومات مع باقي الأقسام عشان الشركة تحقق هدفها العام.",
+      commonMistakes: [
+        "اعتبار محاسبة التكاليف نظاماً مستقلاً تماماً عن باقي أنظمة الشركة."
+      ],
+      video: null
+    },
+    {
+      number: 2,
+      question: "اذكر الأهداف الأساسية لمحاسبة التكاليف (الحديثة والقديمة)، واشرح دورها في مساعدة الإدارة في وظائف التخطيط والرقابة واتخاذ القرارات.",
+      steps: [
+        "تحديد تكلفة وحدة النشاط: الهدف الأساسي القديم والحديث، لمعرفة تكلفة المنتج أو الخدمة المباعة والمخزونة.",
+        "مساعدة الإدارة في التخطيط: بتوفير بيانات تقديرية ومستقبلية عن التكاليف.",
+        "مساعدة الإدارة في الرقابة: بمتابعة تنفيذ الخطط وضبط الضياع والتلف.",
+        "مساعدة الإدارة في اتخاذ القرارات: بتوفير بيانات تكلفة البدائل المتاحة لاختيار أفضلها."
+      ],
+      finalAnswer: "4 أهداف: تحديد التكلفة + تخطيط + رقابة + اتخاذ قرارات",
+      simpleExplanation: "محاسبة التكاليف مش بس بتحسب تكلفة تاريخية، دي كمان أداة إدارية بتساعد القيادات على التخطيط والرقابة وتجنب الخسائر واتخاذ قرارات سليمة.",
+      commonMistakes: [
+        "الاقتصار على ذكر 'تحديد التكلفة' فقط وإهمال باقي الأدوار الإدارية."
+      ],
+      video: null
+    },
+    {
+      number: 3,
+      question: "تتعدد صور الرقابة التي توفرها محاسبة التكاليف للإدارة. قارن باختصار بين كل من: الرقابة القبلية (الوقائية)، الرقابة المزامنة، والرقابة البعدية (اللاحقة).",
+      steps: [
+        "رقابة قبلية (وقائية): بتتم قبل بدء التنفيذ عشان تمنع حدوث الأخطاء أو الضياع مقدمًا.",
+        "رقابة مزامنة: بتتم أثناء العملية الإنتاجية والتشغيل عشان تتدارك الأخطاء فور حدوثها.",
+        "رقابة بعدية (لاحقة): بتتم بعد انتهاء الإنتاج، ومقارنة الأداء الفعلي بالمعايير المخططة وتقييم النتائج."
+      ],
+      finalAnswer: "3 أنواع: قبلية - مزامنة - بعدية",
+      simpleExplanation: "الفرق الأساسي بينهم هو التوقيت: قبل التنفيذ، أثناءه، ولا بعده. محاسبة التكاليف بتوفر معايير رقمية في كل مرحلة.",
+      video: null
+    },
+    {
+      number: 4,
+      question: "ناقش مدى صحة العبارة التالية: \"يقتصر مجال تطبيق محاسبة التكاليف على المنشآت الصناعية فقط\". دعم إجابتك بأمثلة للأنشطة والقطاعات المختلفة.",
+      steps: [
+        "العبارة خاطئة؛ تطبيق محاسبة التكاليف بينطبق على جميع الأنشطة على حد سواء مش الصناعي بس.",
+        "النشاط الصناعي هو المجال الأول والأساسي لتحديد تكلفة وحدة الإنتاج في المصانع.",
+        "امتد التطبيق ليشمل الأنشطة الخدمية (الفنادق، التعليم، المستشفيات، المطارات، النقل) والأنشطة غير الخدمية والزراعية."
+      ],
+      finalAnswer: "العبارة خاطئة — التطبيق يشمل كل الأنشطة",
+      simpleExplanation: "أي نشاط بيستخدم موارد ومحتاج يحدد أسعاره ويراقب مصاريفه هيستفيد من محاسبة التكاليف، مش بس المصانع.",
+      commonMistakes: [
+        "الاعتقاد إن محاسبة التكاليف تخص المصانع فقط."
+      ],
+      video: null
+    },
+    {
+      number: 5,
+      question: "توجد علاقة تعاون وتبادل معلومات بين نظام المحاسبة المالية ونظام محاسبة التكاليف برغم اختلاف أهدافهما وإجراءاتهما. وضح كيف يستفيد كل نظام من الآخر بالتفصيل.",
+      steps: [
+        "العلاقة بينهما هي علاقة تعاون وتبادل معلومات.",
+        "المحاسبة المالية تعتمد على محاسبة التكاليف في تحديد تكلفة الوحدات المباعة (مجمل الربح بقائمة الدخل) وتكلفة مخزون آخر المدة.",
+        "محاسبة التكاليف تعتمد على المحاسبة المالية في الحصول على بيانات تكلفة كل عنصر من عناصر الإنتاج المسجلة بالفواتير والسجلات المالية."
+      ],
+      finalAnswer: "علاقة تكامل: مخرجات كل نظام تعتبر مدخلات للنظام التاني",
+      simpleExplanation: "رغم اختلاف الهدف — المالية مهتمة بنتيجة الأعمال والمركز المالي، والتكاليف مهتمة بالتكلفة الصناعية للمنتج — كل نظام بيكمّل التاني.",
+      video: null
+    },
+    {
+      number: 6,
+      question: "وضح طبيعة العلاقة بين محاسبة التكاليف والمحاسبة الإدارية، مبيناً أي النظامين يُعد أعم وأشمل وكيف تخدم محاسبة التكاليف متخذ القرار.",
+      steps: [
+        "المحاسبة الإدارية أعم وأشمل من محاسبة التكاليف.",
+        "محاسبة التكاليف تمد المحاسبة الإدارية بالبيانات والتحليلات الخاصة بتكلفة البدائل المختلفة.",
+        "ده بيمكّن متخذ القرار من اختيار البديل الأفضل."
+      ],
+      finalAnswer: "المحاسبة الإدارية أشمل، ومحاسبة التكاليف مصدرها الأساسي للبيانات",
+      simpleExplanation: "فكر في محاسبة التكاليف كمصدر الأرقام، والمحاسبة الإدارية هي اللي بتستخدم الأرقام دي في قرارات استراتيجية أوسع.",
+      video: null
+    },
+    {
+      number: 7,
+      question: "اشرح الفرق الجوهري بين المصطلحات المحاسبية التالية: (النفقة - التكلفة - الخسارة - الأصل)، موضحاً معيار المنفعة في التمييز بينها.",
+      steps: [
+        "النفقة: إجمالي الموارد الاقتصادية اللي اتضحي بيها (المسددة أو المتعهد بسدادها).",
+        "التكلفة: تضحية بموارد اقتصادية عشان الحصول على منفعة، حاضرة أو مستقبلية.",
+        "الخسارة: تضحية بمورد اقتصادي من غير ما تتحقق أي منفعة مقابلها.",
+        "الأصل: المورد الاقتصادي المقابل لمنفعة مستقبلية لسه ما اتستنفدتش، وتم الاحتفاظ بيه."
+      ],
+      finalAnswer: "المعيار الفاصل بينهم كلهم هو تحقق المنفعة وتوقيتها الزمني",
+      simpleExplanation: "النفقة هي المصطلح الأعم، وبتتحول لتكلفة لو حققت منفعة، ولخسارة لو مالحقتش، ولأصل لو المنفعة هتيجي في المستقبل.",
+      video: null
+    },
+    {
+      number: 8,
+      question: "لتحديد عنصر \"التكلفة\" بشكله المحاسبي الصحيح، يجب توافر ثلاثة محددات رئيسية. اذكر هذه المحددات واشرح كلاً منها باختصار.",
+      steps: [
+        "الاستفادة (حقق منفعة): الحصول على سلعة أو خدمة مقابلة للتضحية.",
+        "الاقتصادية: التضحية تكون في حدود القدر المناسب والمعقول من غير إسراف.",
+        "المسؤولية: وجود شخص أو مركز مسؤول عن إقرار وتحديد إجراءات هذه العملية."
+      ],
+      finalAnswer: "3 محددات: الاستفادة - الاقتصادية - المسؤولية",
+      simpleExplanation: "لو غاب أي محدد من التلاتة دول، النفقة بتتحول لخسارة بدل ما تتحسب تكلفة.",
+      commonMistakes: [
+        "نسيان إن غياب أي محدد من الثلاثة يحوّل النفقة لخسارة."
+      ],
+      video: null
+    },
+    {
+      number: 9,
+      question: "قارن بين التكاليف الحالية (الجارية/المستنفدة) والتكاليف المستقبلية (الرأسمالية/الأصول) من حيث توقيت تحقيق المنفعة والمعالجة المحاسبية.",
+      steps: [
+        "التكاليف الحالية (الجارية/المستنفدة): حققت منفعة خلال الفترة المالية الحالية، زي أجور عمال الإنتاج والمواد الخام المصروفة، وبتتعالج كمصروفات تشغيلية في قائمة الدخل.",
+        "التكاليف المستقبلية (الرأسمالية/الأصول): هتحقق منفعة في فترات مالية مستقبلية ولسه ما اتستنفدتش، زي الآلات والمواد المتبقية في المخزن، وبتُدرج في الميزانية العمومية كأصل."
+      ],
+      finalAnswer: "الفرق الأساسي بينهم هو توقيت الاستفادة والمنفعة",
+      simpleExplanation: "لو الاستفادة تمت دلوقتي في نفس الفترة = تكلفة جارية مستنفدة، ولو هتحصل في فترات قادمة = أصل/تكلفة رأسمالية.",
+      video: null
+    },
+    {
+      number: 10,
+      question: "كيف تتم المعالجة المحاسبية للتلف أو الضياع المسموح به مقارنةً بالتلف أو الضياع غير المسموح به أثناء العملية الإنتاجية؟",
+      steps: [
+        "التلف/الضياع المسموح به: يُعتبر عنصر تكلفة غير مباشر وتضاف قيمته على تكلفة الإنتاج الكلي.",
+        "التلف/الضياع غير المسموح به: يُعتبر خسارة لا تُحمل على الإنتاج، وإنما تُحمل مباشرة على قائمة الدخل."
+      ],
+      finalAnswer: "المسموح به = تكلفة غير مباشرة / غير المسموح به = خسارة",
+      simpleExplanation: "التلف المسموح به أمر طبيعي ومتوقع في الصناعة، أما غير المسموح به فناتج عن إهمال أو تقصير ومفيهوش أي منفعة، فبيتعالج كخسارة.",
+      video: null
+    },
+    {
+      number: 11,
+      question: "اذكر التبويب النوعي (حسب نوع العنصر) لعناصر التكاليف، مع إعطاء مثالين لكل نوع (المستلزمات السلعية، الأجور، الخدمات والمصروفات).",
+      steps: [
+        "المستلزمات السلعية (المواد): كل ما يلزم للإنتاج وله شكل مادي ملموس، مثال: المواد الخام، والوقود والزيوت.",
+        "الأجور (تكلفة العمالة): كل ما يُدفع مقابل الجهد البشري المبذول، مثال: أجور عمال الإنتاج، ومرتب مدير المصنع.",
+        "الخدمات والمصروفات الأخرى: أي تكلفة أخرى مش مستلزم سلعي ولا أجر، مثال: إهلاك الآلات، وتكلفة المياه والكهرباء."
+      ],
+      finalAnswer: "3 أنواع: مواد - أجور - خدمات ومصروفات",
+      simpleExplanation: "التبويب ده بيصنف العناصر حسب طبيعة العنصر ذاته، بغض النظر عن مكان أو هدف استخدامه.",
+      video: null
+    },
+    {
+      number: 12,
+      question: "ما هي الفوائد المحاسبية والرقابية المترتبة على تبويب عناصر التكاليف بحسب نوع العنصر؟",
+      steps: [
+        "حصر وحساب عناصر التكاليف طبقاً لكل نوع (مواد، أجور، مصروفات).",
+        "إحكام الرقابة ومقارنة المجاميع الإجمالية لكل نوع لتأمين هدف التكاليف والربط مع المحاسبة المالية."
+      ],
+      finalAnswer: "بيسهّل الرقابة والمقارنة والربط مع المحاسبة المالية",
+      simpleExplanation: "التبويب النوعي بيسهّل الربط المباشر مع دفاتر المحاسبة المالية المقسمة حسب نفس الحسابات الرئيسية.",
+      video: null
+    },
+    {
+      number: 13,
+      question: "اشرح التبويب الوظيفي لعناصر التكاليف، وميز بين التكاليف الإنتاجية، والتسويقية، والإدارية والتمويلية.",
+      steps: [
+        "تكاليف إنتاجية: كافة التكاليف المصروفة داخل مكان الإنتاج (المصنع).",
+        "تكاليف تسويقية: كافة التكاليف المصروفة في منافذ وأماكن ومراحل البيع والتوزيع.",
+        "تكاليف إدارية وتمويلية: التكاليف المترتبة على الإدارة العامة وشؤون العاملين والحسابات."
+      ],
+      finalAnswer: "3 وظائف: إنتاج - تسويق - إدارة وتمويل",
+      simpleExplanation: "التبويب ده بيعتمد على مكان ووظيفة صرف المبلغ عشان يربط التكلفة بالنشاط المسبب لها.",
+      video: null
+    },
+    {
+      number: 14,
+      question: "\"يمكن لبعض العناصر النوعية للتكاليف أن تتوزع على كافة الوظائف داخل المنشأة\". وضح صحة هذه العبارة بتطبيقها على عنصر \"الأجور\" أو \"المستلزمات السلعية\".",
+      steps: [
+        "العبارة صحيحة.",
+        "أجور عمال الإنتاج بالمصنع = تكلفة إنتاجية.",
+        "أجور وعمولات مندوبي البيع = تكلفة تسويقية.",
+        "مرتبات موظفي الحسابات وشؤون العاملين = تكلفة إدارية وتمويلية."
+      ],
+      finalAnswer: "العبارة صحيحة — نفس النوع ممكن يتوزع على وظائف مختلفة",
+      simpleExplanation: "العنصر النوعي الواحد زي الأجور ممكن يتصنف وظيفيًا بشكل مختلف حسب مكان صرفه بالظبط.",
+      video: null
+    },
+    {
+      number: 15,
+      question: "ميز بين التكاليف المباشرة والتكاليف غير المباشرة، ثم اشرح المقصود بالتكاليف الزمنية (المرتبطة بفترة مالية).",
+      steps: [
+        "تكاليف مباشرة: بترتبط بالمنتج/الوحدة ارتباطاً مباشراً ويسهل تتبعها بتحديد دقيق، مثال: المواد الخام المباشرة.",
+        "تكاليف غير مباشرة: تكاليف مشتركة يصعب ربطها مباشرة بوحدة إنتاجية واحدة بدقة، مثال: إهلاك الآلات والوقود والزيوت.",
+        "التكاليف الزمنية: مرتبطة بفترة زمنية محددة وليس بحجم الإنتاج بذاته، مثال: إيجار المصنع أو المرتبات الشهرية."
+      ],
+      finalAnswer: "المباشرة تُتبع بدقة، وغير المباشرة مشتركة، والزمنية مرتبطة بالفترة مش بالإنتاج",
+      simpleExplanation: "السؤال الفاصل في التفرقة هو: أقدر أربط التكلفة دي بوحدة واحدة بالتحديد ولا لأ؟",
+      video: null
+    },
+    {
+      number: 16,
+      question: "قامت إحدى الشركات خلال الفترة بشراء مواد خام بمبلغ 15,000 جنيه، صُرِف منها للإنتاج ما قيمته 12,000 جنيه، تَبَيَّن أن منها 1,000 جنيه خامات تلفاً مسموحاً به، و1,000 جنيه تلفاً احترق نتيجة إهمال العاملين. كما سددت الشركة أجور عمال قدرها 4,000 جنيه. احسب: (1) إجمالي النفقة، (2) إجمالي التكاليف الجارية، (3) إجمالي الخسارة، (4) قيمة الأصول.",
+      law: "التكاليف الجارية = المواد المفيدة + التلف المسموح به + الأجور",
+      steps: [
+        "إجمالي النفقة = ما تم سداده مالياً = 15,000 مواد + 4,000 أجور = 19,000 جنيه.",
+        "المواد المستخدمة المفيدة = 12,000 - 1,000 (تلف مسموح) - 1,000 (تلف غير مسموح) = 10,000 جنيه.",
+        "التكاليف الجارية = 10,000 مواد مفيدة + 1,000 تلف مسموح به (تكلفة غير مباشرة) + 4,000 أجور = 15,000 جنيه.",
+        "الخسارة = التلف غير المسموح به الناتج عن الإهمال = 1,000 جنيه.",
+        "الأصول (الخامات المتبقية بالمخزن ولم تُصرف) = 15,000 - 12,000 = 3,000 جنيه."
+      ],
+      finalAnswer: "النفقة 19,000 · التكاليف الجارية 15,000 · الخسارة 1,000 · الأصول 3,000 جنيه",
+      simpleExplanation: "خلي بالك: التلف المسموح به بيتحسب كتكلفة غير مباشرة تدخل في التكاليف الجارية، أما التلف غير المسموح به فبيتحسب خسارة منفصلة.",
+      commonMistakes: [
+        "خلط التلف المسموح به مع غير المسموح به في نفس الحساب.",
+        "نسيان طرح المواد اللي لسه في المخزن (الأصول) من إجمالي المشتريات."
+      ],
+      video: null
+    },
+    {
+      number: 17,
+      question: "اشترت شركة آلات وخامات بمبلغ 60,000 جنيه، صُرِف منها للإنتاج ما قيمته 45,000 جنيه تم تصنيعها بالكامل، وتلف أثناء التشغيل ما قيمته 6,000 جنيه (منها 4,000 جنيه تلف مسموح به و2,000 جنيه غير مسموح به). سددت الشركة أجور عمال 20,000 جنيه (منها 1,000 جنيه وقت ضائع غير مسموح به)، وبلغت المصروفات الأخرى المسددة للإنتاج 5,000 جنيه. المطلوب: أ- إجمالي النفقة والتكاليف الجارية للإنتاج. ب- إجمالي الخسائر. ج- قيمة الأصول.",
+      law: "التكاليف الجارية = المواد الجارية + الأجور الفعلية + المصروفات",
+      steps: [
+        "إجمالي النفقة = 60,000 مواد + 20,000 أجور + 5,000 مصروفات = 85,000 جنيه.",
+        "المواد الجارية المستفاد منها = 45,000 - 2,000 (تلف غير مسموح به) = 43,000 جنيه (منها 39,000 إنتاج سليم + 4,000 تلف مسموح به).",
+        "الأجور الإنتاجية الفعلية = 20,000 - 1,000 (وقت ضائع غير مسموح به) = 19,000 جنيه.",
+        "إجمالي التكاليف الجارية = 43,000 مواد + 19,000 أجور + 5,000 مصروفات = 73,000 جنيه.",
+        "إجمالي الخسائر = 2,000 (تلف غير مسموح به بالمواد) + 1,000 (وقت ضائع غير مسموح به) = 3,000 جنيه.",
+        "قيمة الأصول (خامات متبقية بالمخازن بدون استخدام) = 60,000 - 45,000 - 6,000 = 9,000 جنيه."
+      ],
+      finalAnswer: "النفقة 85,000 · التكاليف الجارية 73,000 · الخسائر 3,000 · الأصول 9,000 جنيه",
+      simpleExplanation: "نفس فكرة السؤال اللي قبله: افصل الجاري (المفيد + التلف المسموح) عن الخسارة (غير المسموح) عن الأصل (اللي لسه في المخزن).",
+      commonMistakes: [
+        "نسيان خصم قيمة التلف الكلي (6,000) من الخامات عند حساب المتبقي في المخازن."
+      ],
+      video: null
+    },
+    {
+      number: 18,
+      question: "حدد التبويب النوعي والتبويب الوظيفي للعناصر التالية: 1) أجور عمال الإنتاج المباشرين. 2) تكلفة مواد خام مستخدمة في التصنيع. 3) مرتب مدير المصنع. 4) تكلفة وقود وزيوت للآلات. 5) عمولة رجال البيع.",
+      steps: [
+        "أجور عمال الإنتاج المباشرين: نوعي = أجور، وظيفي = إنتاجي (جهد بشري داخل المصنع).",
+        "مواد خام مستخدمة: نوعي = مستلزمات سلعية، وظيفي = إنتاجي (مادة ملموسة تُستنفذ في تشكيل المنتج).",
+        "مرتب مدير المصنع: نوعي = أجور، وظيفي = إنتاجي (إشراف داخل حدود المصنع).",
+        "وقود وزيوت الآلات: نوعي = مستلزمات سلعية، وظيفي = إنتاجي (تشغيل آلات ومعدات المصنع).",
+        "عمولة رجال البيع: نوعي = أجور، وظيفي = تسويقي (جهد بشري مرتبط بعملية البيع)."
+      ],
+      finalAnswer: "5 عناصر: أغلبها إنتاجي ما عدا عمولة البيع فهي تسويقية",
+      simpleExplanation: "أي عنصر بيخدم داخل جدران المصنع = إنتاجي، وأي عنصر مرتبط بالبيع والتوزيع = تسويقي، بغض النظر عن كونه أجر أو مادة.",
+      video: null
+    },
+    {
+      number: 19,
+      question: "حدد التبويب النوعي والتبويب الوظيفي للعناصر التالية: 1) أجور عمال الإنتاج المساعدين. 2) تكلفة مواد تعبئة وتغليف. 3) تكلفة نقل البضاعة المباعة للعملاء. 4) إهلاك آلات المصنع. 5) أجور عمال الصيانة في المصنع.",
+      steps: [
+        "أجور عمال الإنتاج المساعدين: نوعي = أجور، وظيفي = إنتاجي (جهد بشري مساعد داخل مركز الإنتاج).",
+        "مواد تعبئة وتغليف: نوعي = مستلزمات سلعية، وظيفي = تسويقي (تُستخدم عند إعداد المنتج للبيع، بعد الإنتاج).",
+        "نقل البضاعة المباعة: نوعي = خدمات ومصروفات، وظيفي = تسويقي (خدمة لتوصيل المنتجات للعملاء).",
+        "إهلاك آلات المصنع: نوعي = خدمات ومصروفات، وظيفي = إنتاجي (تناقص قيمة آلات داخل المصنع).",
+        "أجور عمال الصيانة بالمصنع: نوعي = أجور، وظيفي = إنتاجي (إصلاح وصيانة الآلات الإنتاجية)."
+      ],
+      finalAnswer: "5 عناصر: إنتاجي غالبًا، والتعبئة والنقل تسويقي",
+      simpleExplanation: "لاحظ إن التعبئة والتغليف بتيجي بعد ما الإنتاج يخلص وقبل البيع، فبتتصنف تسويقية مش إنتاجية.",
+      commonMistakes: [
+        "تصنيف مواد التعبئة والتغليف كإنتاجية لمجرد إنها 'مادة'."
+      ],
+      video: null
+    },
+    {
+      number: 20,
+      question: "حدد التبويب النوعي والتبويب الوظيفي، وكيفية المعالجة المحاسبية للعناصر التالية: 1) تكلفة مياه وكهرباء الشركة (المبنى الإداري). 2) تكلفة مواد تالفة مسموح بها أثناء التشغيل. 3) تكلفة مواد تالفة غير مسموح بها نتيجة سوء التخزين.",
+      steps: [
+        "مياه وكهرباء المبنى الإداري: نوعي = خدمات ومصروفات، وظيفي = إداري وتمويلي، وتُحمل كمصروف إداري في قائمة الدخل لأنها خدمة مستهلكة في الإدارة العامة.",
+        "مواد تالفة مسموح بها: نوعي = مستلزمات سلعية، وظيفي = إنتاجي، وتُعامل كتكلفة جارية غير مباشرة تضاف لتكلفة الإنتاج لأن التلف طبيعي ولا يمكن تفاديه.",
+        "مواد تالفة غير مسموح بها (سوء تخزين): نوعي = مستلزمات سلعية، وظيفي = غير وظيفي (خسارة)، وتُحمل كخسارة على قائمة الدخل مباشرة لأنها ناتجة عن تقصير ولا تحقق أي منفعة."
+      ],
+      finalAnswer: "الإداري = مصروف إداري / المسموح = تكلفة إنتاج / غير المسموح = خسارة",
+      simpleExplanation: "المعيار دايمًا واحد: هل فيه منفعة وله علاقة بالوظيفة؟ لو أيوه بيتحمل على الوظيفة المناسبة، ولو لأ بيروح خسارة في قائمة الدخل مباشرة.",
+      video: null
+    }
+  ];
+}
+/* ███ CONTENT ZONE END — أي حاجة بعد هنا هي ROOT، متتعديلش لإضافة محتوى ███ */
+
+/* =====================================================================
+   ███ ROOT ZONE START — بنية "طالب" الثابتة (UI + Storage + Router) ███
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   2) STORAGE — بدون Backend وبدون حساب، كله محلي على جهاز الطالب
+--------------------------------------------------------------------- */
+const Storage = {
+  key(subject, lecture){ return "talib:" + subject + ":" + lecture; },
+
+  getBookmarks(subject, lecture){
+    try{
+      const raw = localStorage.getItem(this.key(subject, lecture) + ":bookmarks");
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){ return []; }
+  },
+  toggleBookmark(subject, lecture, n){
+    const list = this.getBookmarks(subject, lecture);
+    const idx = list.indexOf(n);
+    if(idx >= 0) list.splice(idx,1); else list.push(n);
+    try{ localStorage.setItem(this.key(subject,lecture)+":bookmarks", JSON.stringify(list)); }catch(e){}
+    return list.indexOf(n) >= 0;
+  },
+  isBookmarked(subject, lecture, n){
+    return this.getBookmarks(subject, lecture).indexOf(n) >= 0;
+  }
+};
+
+/* ---------------------------------------------------------------------
+   3) ROUTER
+   شكل الروابط:
+     /{subject}/{lecture}/question/{n}
+     /{subject}/{lecture}/quiz
+     /{subject}/{lecture}/end
+     /{subject}/{lecture}/saved
+   أي QR بيتعمل على رابط سؤال بيوديك له مباشرة من غير أي اختيار يدوي.
+
+   ملاحظة استضافة: لو الموقع هيتنشر على GitHub Pages كمشروع فرعي
+   (مش دومين مخصص)، غيّر BASE_PATH لاسم الريبو، مثلاً: "/talib".
+   لو هيتنشر على دومين مخصص أو Cloudflare/Netlify اسيبه فاضي.
+--------------------------------------------------------------------- */
+const BASE_PATH = "";
+
+function parseRoute(){
+  let path = location.pathname;
+  if(BASE_PATH && path.indexOf(BASE_PATH) === 0){ path = path.slice(BASE_PATH.length); }
+  const parts = path.split("/").filter(Boolean);
+
+  const subjectKeys = Object.keys(DATA);
+  const defaultSubject = subjectKeys[0];
+  const defaultLecture = Object.keys(DATA[defaultSubject].lectures)[0];
+
+  // No usable subject/lecture in the URL at all -> land on the picker,
+  // never assume the student wants question 1.
+  if(parts.length < 2 || !DATA[parts[0]] || !DATA[parts[0]].lectures[parts[1]]){
+    return { subject: defaultSubject, lecture: defaultLecture, view: "pick" };
+  }
+
+  const subject = parts[0];
+  const lecture = parts[1];
+  const rest = parts.slice(2);
+
+  if(rest[0] === "end") return { subject, lecture, view:"end" };
+  if(rest[0] === "saved") return { subject, lecture, view:"saved" };
+  if(rest[0] === "question" && rest[1]){
+    const n = parseInt(rest[1], 10);
+    const qs = DATA[subject].lectures[lecture].questions;
+    if(n >= 1 && n <= qs.length) return { subject, lecture, view:"question", n };
+  }
+  // Subject/lecture known (e.g. QR pointed only that far, or a stray link)
+  // but no explicit question requested -> picker, still not question 1.
+  return { subject, lecture, view:"pick" };
+}
+
+function pathFor(subject, lecture, view, n){
+  let p = BASE_PATH + "/" + subject + "/" + lecture;
+  if(view === "question") p += "/question/" + n;
+  else if(view && view !== "pick") p += "/" + view;
+  return p;
+}
+
+function navigate(subject, lecture, view, n){
+  const route = { subject, lecture, view, n };
+  try{
+    history.pushState({}, "", pathFor(subject, lecture, view, n));
+  }catch(e){
+    // Some sandboxed preview environments (e.g. srcdoc iframes) block pushState.
+    // We keep working entirely from in-memory state in that case; on a real
+    // hosted deployment pushState succeeds and the URL updates normally.
+  }
+  currentRoute = route;
+  render();
+  window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
+}
+
+window.addEventListener("popstate", function(){
+  currentRoute = parseRoute();
+  render();
+});
+
+/* ---------------------------------------------------------------------
+   4) RENDER
+--------------------------------------------------------------------- */
+const appEl = document.getElementById("app");
+
+/* Re-triggers the .view-fade entrance animation on every screen change
+   (question nav, quiz, end, saved) — a single small fade + slight
+   translate, no bouncy/gaming-style motion. */
+function paint(html){
+  appEl.classList.remove("view-fade");
+  void appEl.offsetWidth;
+  appEl.innerHTML = html;
+  appEl.classList.add("view-fade");
+}
+
+function esc(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+function pad2(n){ return String(n).padStart(2, "0"); }
+function fmtTime(sec){
+  sec = sec || 0;
+  const m = Math.floor(sec/60), s = sec%60;
+  return m + ":" + String(s).padStart(2,"0");
+}
+
+function igIcon(){
+  return '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg>';
+}
+function playIcon(){
+  return '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 4.5v15l14-7.5-14-7.5Z" fill="#1a1108"/></svg>';
+}
+
+function header(subject, lecture){
+  const s = DATA[subject];
+  const l = s.lectures[lecture];
+  return `
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark">طال<span>ب</span></span>
+      </div>
+      <a class="ig-link" href="https://www.instagram.com/${esc(s.instagram)}/" target="_blank" rel="noopener">
+        ${igIcon()} @${esc(s.instagram)}
+      </a>
+    </div>
+    <div class="context-row">
+      <span class="context-pill">${esc(s.name)}</span>
+      <span class="context-sep">·</span>
+      <span class="context-pill">${esc(l.name)}</span>
+    </div>
+  `;
+}
+
+function progressBlock(current, total){
+  const pct = Math.round((current/total)*100);
+  return `
+    <div class="progress-block">
+      <div class="progress-top"><span>السؤال <b>${current}</b> من ${total}</span><span>${pct}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+  `;
+}
+
+function videoBlockHTML(video, uid){
+  if(!video) return "";
+  const thumb = "https://img.youtube.com/vi/" + video.youtubeId + "/hqdefault.jpg";
+  const start = video.start || 0;
+  const ytLink = "https://youtu.be/" + video.youtubeId + "?t=" + start;
+  return `
+    <div class="video-block">
+      <div class="video-label-row">
+        <span class="video-label">🎥 شرح السؤال</span>
+        ${video.duration ? `<span class="video-duration">▶ ${esc(video.duration)}</span>` : ""}
+      </div>
+      <div class="video-frame" id="vf-${uid}">
+        <button class="video-thumb" style="background-image:url('${thumb}')" aria-label="تشغيل الفيديو" onclick="loadVideo('${uid}','${video.youtubeId}',${start})">
+          <span class="video-play">${playIcon()}</span>
+        </button>
+      </div>
+      <a class="video-jump" href="${ytLink}" target="_blank" rel="noopener">▶ الانتقال إلى الجزء المطلوب — ${fmtTime(start)}</a>
+    </div>
+  `;
+}
+function loadVideo(uid, youtubeId, start){
+  const box = document.getElementById("vf-" + uid);
+  if(!box) return;
+  const origin = encodeURIComponent(location.origin || "");
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}?start=${start}&autoplay=1&rel=0&playsinline=1&origin=${origin}" title="شرح السؤال" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+}
+
+const ordinalsAr = [
+  'الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر',
+  'الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون',
+  'الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون',
+  'السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'
+];
+function ordinalLabel(n){ return ordinalsAr[n-1] || ('رقم ' + n); }
+
+function questionPickerHTML(subject, lecture, questions, currentN){
+  const bookmarks = Storage.getBookmarks(subject, lecture);
+  const options = questions.map(q => {
+    const isCurrent = q.number === currentN;
+    const isBk = bookmarks.indexOf(q.number) >= 0;
+    return `<div class="cs-option ${isCurrent ? "current":""}" role="option" aria-selected="${isCurrent}" tabindex="0" onclick="onPickQuestion(${q.number})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onPickQuestion(${q.number});}">
+      <span>السؤال ${ordinalLabel(q.number)}</span>
+      ${isBk ? '<span class="cs-option-mark">🔖</span>' : ""}
+    </div>`;
+  }).join("");
+
+  const triggerLabel = currentN
+    ? `انتقل لسؤال آخر <span class="cs-trigger-current">السؤال ${ordinalLabel(currentN)}</span>`
+    : `<span class="cs-trigger-current">اختار سؤال</span>`;
+
+  return `
+    <div class="picker-wrap">
+      <div class="custom-select" id="qPicker">
+        <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleQuestionPicker(event)">
+          <span class="cs-trigger-label">${triggerLabel}</span>
+          <span class="cs-chevron"></span>
+        </button>
+        <div class="cs-options" role="listbox" aria-label="اختر رقم السؤال">${options}</div>
+      </div>
+    </div>
+  `;
+}
+function toggleQuestionPicker(e){
+  e.stopPropagation();
+  const picker = document.getElementById("qPicker");
+  const open = picker.classList.toggle("open");
+  picker.querySelector(".cs-trigger").setAttribute("aria-expanded", open ? "true" : "false");
+}
+function onPickQuestion(n){
+  const r = currentRoute;
+  navigate(r.subject, r.lecture, "question", n);
+}
+document.addEventListener("click", function(e){
+  const picker = document.getElementById("qPicker");
+  if(picker && !picker.contains(e.target)){
+    picker.classList.remove("open");
+    const trig = picker.querySelector(".cs-trigger");
+    if(trig) trig.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    const picker = document.getElementById("qPicker");
+    if(picker) picker.classList.remove("open");
+  }
+});
+
+function renderPick(route){
+  const subject = route.subject, lecture = route.lecture;
+  const questions = DATA[subject].lectures[lecture].questions;
+  paint(`
+    ${header(subject, lecture)}
+    ${questionPickerHTML(subject, lecture, questions, null)}
+    <p class="empty-state">اختار رقم السؤال من القائمة فوق عشان تشوف الحل.</p>
+    <footer class="app-footer">طالب · ${esc(DATA[subject].name)}</footer>
+  `);
+}
+
+function renderQuestion(route){
+  const subject = route.subject, lecture = route.lecture;
+  const questions = DATA[subject].lectures[lecture].questions;
+  const q = questions[route.n - 1];
+  const total = questions.length;
+  const isFirst = route.n === 1;
+  const isLast = route.n === total;
+  const bookmarked = Storage.isBookmarked(subject, lecture, q.number);
+  const uid = subject + "-" + lecture + "-" + q.number;
+
+  paint(`
+    ${header(subject, lecture)}
+    ${questionPickerHTML(subject, lecture, questions, route.n)}
+
+    <div class="solution visible" id="solutionBox" aria-live="polite">
+
+      <div class="result-card">
+        <p class="result-label">النتيجة</p>
+        <p class="result-value">${esc(q.finalAnswer)}</p>
+      </div>
+
+      <div class="steps-card">
+        ${q.law ? `<div class="law-box"><span class="law-label">القانون</span><span class="law-value">${esc(q.law)}</span></div>` : ""}
+        <div class="steps">
+          ${q.steps.map((s,i)=>`<div class="step"><span class="step-num">${i+1}</span><span class="step-body">${esc(s)}</span></div>`).join("")}
+        </div>
+      </div>
+
+      ${q.simpleExplanation ? `
+      <div class="idea-card">
+        <span class="idea-icon">💡</span>
+        <p>${esc(q.simpleExplanation)}</p>
+      </div>` : ""}
+
+      ${q.commonMistakes && q.commonMistakes.length ? `
+      <div class="mistakes">
+        <p class="mistakes-title">⚠️ خلي بالك</p>
+        <ul>${q.commonMistakes.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
+      </div>` : ""}
+
+      ${videoBlockHTML(q.video, uid)}
+    </div>
+
+    <div class="bkm-row">
+      <button class="bkm-btn ${bookmarked ? "active" : ""}" id="bkmBtn" onclick="onToggleBookmark('${subject}','${lecture}',${q.number})">
+        <span class="bkm-icon">🔖</span><span>${bookmarked ? "محفوظ" : "أراجع لاحقًا"}</span>
+      </button>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" ${isFirst ? "disabled" : ""} onclick="onPrev()">← السؤال السابق</button>
+      ${isLast
+        ? `<button class="nav-btn finish" onclick="onFinishLecture()">🎉 إنهاء المحاضرة</button>`
+        : `<button class="nav-btn" onclick="onNext()">السؤال التالي →</button>`
+      }
+    </div>
+
+    <footer class="app-footer">طالب · ${esc(DATA[subject].name)}</footer>
+  `);
+}
+
+function onToggleBookmark(subject, lecture, n){
+  const active = Storage.toggleBookmark(subject, lecture, n);
+  const btn = document.getElementById("bkmBtn");
+  btn.classList.toggle("active", active);
+  btn.querySelectorAll("span")[1].textContent = active ? "محفوظ" : "أراجع لاحقًا";
+}
+function onPrev(){
+  const r = currentRoute;
+  navigate(r.subject, r.lecture, "question", r.n - 1);
+}
+function onNext(){
+  const r = currentRoute;
+  navigate(r.subject, r.lecture, "question", r.n + 1);
+}
+function onFinishLecture(){
+  const r = currentRoute;
+  navigate(r.subject, r.lecture, "end");
+}
+
+function renderEnd(route){
+  const subject = route.subject, lecture = route.lecture;
+  const total = DATA[subject].lectures[lecture].questions.length;
+  paint(`
+    ${header(subject, lecture)}
+    <div class="card celebrate">
+      <div class="celebrate-emoji">🎉</div>
+      <h2 class="celebrate-title">خلصت ${esc(DATA[subject].lectures[lecture].name)}</h2>
+      <p class="celebrate-sub">${total} / ${total} سؤال</p>
+      <div class="celebrate-actions">
+        <button class="secondary-btn" style="justify-content:center" onclick="navigate('${subject}','${lecture}','saved')">🔖 راجع الأسئلة المحفوظة</button>
+        <button class="secondary-btn" style="justify-content:center" onclick="navigate('${subject}','${lecture}','question',1)">🔁 مراجعة من البداية</button>
+      </div>
+    </div>
+    <footer class="app-footer">طالب · ${esc(DATA[subject].name)}</footer>
+  `);
+}
+
+/* ---------- Saved ---------- */
+function renderSaved(route){
+  const subject = route.subject, lecture = route.lecture;
+  const questions = DATA[subject].lectures[lecture].questions;
+  const saved = Storage.getBookmarks(subject, lecture).sort((a,b)=>a-b);
+
+  paint(`
+    ${header(subject, lecture)}
+    <div class="card">
+      <p class="solution-title">🔖 الأسئلة المحفوظة</p>
+      ${saved.length ? `
+        <div class="saved-list">
+          ${saved.map(n=>{
+            const q = questions.find(x=>x.number===n);
+            const preview = q ? q.question.slice(0,44) + (q.question.length>44?"…":"") : "";
+            return `<a class="saved-item" href="${pathFor(subject,lecture,'question',n)}" onclick="event.preventDefault(); navigate('${subject}','${lecture}','question',${n})">
+              <span>السؤال ${n} <small>— ${esc(preview)}</small></span>
+              <span>←</span>
+            </a>`;
+          }).join("")}
+        </div>
+      ` : `<p class="empty-state">لسه معملتش حفظ لأي سؤال. اضغط 🔖 جنب أي سؤال عشان ترجعله بسهولة بعدين.</p>`}
+    </div>
+    <footer class="app-footer">طالب · ${esc(DATA[subject].name)}</footer>
+  `);
+}
+
+/* ---------- Root render ---------- */
+let currentRoute = null;
+
+function render(){
+  const route = currentRoute || (currentRoute = parseRoute());
+  if(route.view === "question") renderQuestion(route);
+  else if(route.view === "end") renderEnd(route);
+  else if(route.view === "saved") renderSaved(route);
+  else if(route.view === "pick") renderPick(route);
+}
+
+/* Restore a deep link redirected by 404.html on GitHub Pages, if present */
+(function restoreDeepLink(){
+  const params = new URLSearchParams(location.search);
+  const redirected = params.get("p");
+  if(redirected){
+    const clean = redirected.startsWith("/") ? redirected : "/" + redirected;
+    history.replaceState({}, "", BASE_PATH + clean);
+  }
+})();
+
+render();
+</script>
+
+</body>
+</html>
